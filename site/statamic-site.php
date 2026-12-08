@@ -110,9 +110,30 @@ switch ($command) {
             $tree = $nav->in('default');
             $counts['navigation.'.$nav->handle()] = $tree ? count($tree->tree()) : 0;
         }
+        // A global's values as a person reads them: the Control Panel's save writes empty fields and the row ids of a
+        // list field its own way, so those are left out, and the keys sorted.
+        $canonical = function ($value) use (&$canonical) {
+            if (! is_array($value)) {
+                return $value;
+            }
+            $out = [];
+            foreach ($value as $key => $item) {
+                if ($key === 'id' || $item === null || $item === '' || $item === []) {
+                    continue;
+                }
+                $out[$key] = $canonical($item);
+            }
+            if (! array_is_list($value)) {
+                ksort($out);
+            } else {
+                $out = array_values($out);
+            }
+
+            return $out;
+        };
         foreach (GlobalSet::all() as $set) {
             $values = $set->in('default');
-            $counts['globals.'.$set->handle()] = md5(json_encode($values ? $values->data()->all() : []));
+            $counts['globals.'.$set->handle()] = md5(json_encode($canonical($values ? $values->data()->all() : [])));
         }
         $counts['users'] = User::all()->count();
         ksort($counts);
