@@ -83,8 +83,9 @@ The site answers at `https://statamicsteps.ddev.site`, its Control Panel at `/cp
 
 In the [Webship Workspace](https://github.com/webship/workspace) (container-based, DDEV by default), its Statamic
 plugin builds the same site in a sites folder and wires this pack into the testing setup of the site. It needs the
-Laravel plugin, which `--with-needs` adds. Its account is the super user `administrator@example.com`, with the
-workspace's shared password:
+Laravel plugin, which `--with-needs` adds. With `--add-users` its account is the same super user,
+`administrator@example.com` with the password `dD.123123ddd` (without it, the site's one account is the workspace's
+own):
 
 ```bash
 bash core/scripts/plugins.sh --require @webship.co/workspace-statamic --with-needs
@@ -122,7 +123,11 @@ worldParameters: {
   // The folder of the files a scenario uploads (the pack's own are found too).
   fixturesPath: 'tests/fixtures',
   users: {
-    administrator: { email: 'administrator@example.com', password: process.env.CMS_ADMINISTRATOR_PASSWORD },
+    // The test site's account (step 1); CMS_ADMINISTRATOR_EMAIL and CMS_ADMINISTRATOR_PASSWORD give another.
+    administrator: {
+      email: process.env.CMS_ADMINISTRATOR_EMAIL || 'administrator@example.com',
+      password: process.env.CMS_ADMINISTRATOR_PASSWORD || 'dD.123123ddd',
+    },
   },
   // The browser's own complaints, not the site's: the sign-in page asks for a passkey the headless browser cannot
   // give, and the Control Panel reloads itself once after a sign-in (a 409 answer).
