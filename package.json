@@ -9,7 +9,8 @@
     "tests/fixtures/",
     "README.md",
     "LICENSE",
-    "assets/logo.svg"
+    "assets/logo.svg",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "test": "cucumber-js --config cucumber.js",
