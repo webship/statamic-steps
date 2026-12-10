@@ -71,6 +71,10 @@ jobs:
 
       - name: Build the test site (the skeleton, the starter kit, the super user, the field of sets and its sample entry)
         run: .github/scripts/build-ddev-site.sh
+        env:
+          # Composer in the web container reaches GitHub with the workflow's own token, not anonymously: on a shared
+          # runner the anonymous rate limit can stop the starter kit's install (#5).
+          COMPOSER_GITHUB_TOKEN: ${{ github.token }}
 
       - name: Check the site is the one cucumber.js runs against by default
         run: |
