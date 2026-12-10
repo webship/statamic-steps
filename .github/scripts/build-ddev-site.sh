@@ -8,6 +8,10 @@
 #
 #   SITE_DIR=<folder>   where the project goes (default: ../statamic-site beside the pack)
 #   COUNTS_ONLY=1       build nothing: print what the site holds, one count a line (a run must leave them as it found them)
+#   COMPOSER_GITHUB_TOKEN=<token>
+#                       optional: Composer in the web container reaches GitHub with this token for the build, not
+#                       anonymously (CI passes the workflow's own token). It goes in through stdin, is never printed,
+#                       and its auth.json is removed when the build ends.
 #
 # The site answers at https://statamicsteps.ddev.site (the Control Panel at /cp), the address cucumber.js opens by
 # default.
@@ -46,6 +50,15 @@ ddev config --project-type=laravel --project-name="${NAME}" --docroot=public --p
 
 echo "Starting the project."
 ddev start -y < /dev/null
+
+# A token for GitHub, when one is given: written to Composer's global auth.json in the web container from stdin (never
+# on a command line, which ddev exec echoes when a command fails), and removed when the script ends.
+if [ -n "${COMPOSER_GITHUB_TOKEN:-}" ] ; then
+  python3 -c 'import json, os; print(json.dumps({"github-oauth": {"github.com": os.environ["COMPOSER_GITHUB_TOKEN"]}}))' \
+    | ddev exec 'home="$(composer config --global home)" && mkdir -p "$home" && umask 077 && cat > "$home/auth.json"'
+  trap '( cd "${SITE_DIR}" && ddev exec '"'"'rm -f "$(composer config --global home)/auth.json"'"'"' < /dev/null ) || true' EXIT
+  echo "Composer reaches GitHub with the token given."
+fi
 
 echo "The skeleton ${SKELETON}, with the CMS ${CMS} on the framework ${FRAMEWORK}."
 ddev composer create-project "statamic/statamic:${SKELETON}" --no-install --no-scripts --no-interaction < /dev/null
