@@ -278,6 +278,10 @@ anywhere is caught.
 The logo is the Statamic icon of [Simple Icons](https://simpleicons.org) 16.37.0 (CC0-1.0), filled with the brand
 colour the set lists (`#FF269E`).
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT, see [LICENSE](LICENSE). The pack only tests the CMS: it holds none of its code.

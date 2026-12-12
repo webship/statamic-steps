@@ -1,6 +1,6 @@
 {
   "name": "@webship-js/statamic-steps",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Cucumber step definitions for Statamic, the flat-file CMS (its free Solo edition), a pack for webship-js (Playwright and Cucumber): signing in and out of the Control Panel and the refusal, entries with rich text saved as drafts and published, a field of sets read set by set, navigation, taxonomies, assets uploaded and deleted, a global changed and put back, and the front end a visitor reads. What a scenario adds is removed at its end; a setting it changes is put back.",
   "main": "tests/step-definitions/statamic-helpers.js",
   "files": [
@@ -41,6 +41,10 @@
     "e2e-testing"
   ],
   "author": "Webship.co",
+  "funding": {
+    "type": "individual",
+    "url": "https://webship.co/sponsor"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
