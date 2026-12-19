@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/statamic-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/statamic-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/statamic-steps) · [GitHub](https://github.com/webship/statamic-steps) · [Issues](https://github.com/webship/statamic-steps/issues) · [Changelog](https://github.com/webship/statamic-steps/blob/2.0.x/CHANGELOG.md) · [Docs](https://webship.co/docs/webship-js/2.0.x/statamic-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing Statamic, the flat-file CMS built on Laravel, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js. The pack targets the free **Solo** edition and covers what a person does in its Control Panel and on the
@@ -159,6 +163,16 @@ npx cucumber-js tests/features/entries.feature                 # one feature
 CUCUMBER_TAGS=@assets npx cucumber-js                          # one tag
 ```
 
+## Install
+
+```bash
+npm install --save-dev webship-js @webship-js/statamic-steps
+```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-statamic`](https://webship.co/docs/webship-workspace/1.0.x/plugins/statamic) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-statamic#install).
+
 ## Steps
 
 Each step's JSDoc in [`tests/step-definitions/`](tests/step-definitions) gives five ways to write it and what it says
@@ -239,6 +253,16 @@ when it fails.
 - An uploaded file is listed once the site has answered the upload.
 - The CMS checks with its vendor's service for news and licences from the server; with no network it logs a timeout
   and carries on.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Statamic (the build makes them with its own tools).
+
+| User | Role in Statamic | What they can do |
+| --- | --- | --- |
+| `administrator` | super user (free Core edition, one admin account) | Everything |
+
+Roles as Statamic documents them: https://statamic.dev/licensing
 
 ## Test users
 
