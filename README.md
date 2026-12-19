@@ -33,8 +33,8 @@ manager account.
 No step phrase names the platform or its field types: a scenario reads `When I fill in the rich text field "Intro" with
 "..."` and `Then the field "Sections" should have the set "Text block" with "Heading" reading "What the water said"`.
 
-CI builds a real site with [DDEV](https://ddev.com) on the runner (the skeleton 6.5.5 with the CMS 6.44.2 on Laravel
-13.45.0, the free starter kit "Starter's Creek" 2.0.0 (MIT) with its sample content, the super user of the suite, a
+CI builds a real site with [DDEV](https://ddev.com) on the runner (the skeleton 6.5.6 with the CMS 6.45.0 on Laravel
+13.48.0, the free starter kit "Starter's Creek" 2.0.0 (MIT) with its sample content, the super user of the suite, a
 field of sets added to the blog blueprint and a sample entry that fills it), runs the whole suite against it twice on
 every push and pull request, checks after each run that the site holds what it held before, then runs the assertions
 that must fail; see [The test site](#the-test-site) and [`.github/workflows/test.yml`](.github/workflows/test.yml).
@@ -251,7 +251,7 @@ when it fails.
 [`.github/scripts/build-ddev-site.sh`](.github/scripts/build-ddev-site.sh) makes it in a DDEV project (`laravel`,
 nginx, PHP 8.4, no database container):
 
-1. the skeleton `statamic/statamic` 6.5.5 with `statamic/cms` 6.44.2 on `laravel/framework` 13.45.0, pinned;
+1. the skeleton `statamic/statamic` 6.5.6 with `statamic/cms` 6.45.0 on `laravel/framework` 13.48.0, pinned;
 2. the free Solo edition: `STATAMIC_LICENSE_KEY` empty and `STATAMIC_PRO_ENABLED=false`; SQLite, file sessions and
    cache;
 3. the starter kit `statamic/starter-kit-starters-creek` 2.0.0 (MIT), with its sample content (the blog, the pages,

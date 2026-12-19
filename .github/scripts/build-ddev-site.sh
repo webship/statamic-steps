@@ -22,9 +22,9 @@ SITE_DIR="${SITE_DIR:-${PACK}/../statamic-site}"
 NAME=statamicsteps
 URL="https://${NAME}.ddev.site"
 # The skeleton, the CMS and the framework it runs on, and the starter kit (MIT), each at the release proven here.
-SKELETON=6.5.5
-CMS=6.44.2
-FRAMEWORK=13.45.0
+SKELETON=6.5.6
+CMS=6.45.0
+FRAMEWORK=13.48.0
 KIT=statamic/starter-kit-starters-creek
 KIT_VERSION=2.0.0
 EMAIL=administrator@example.com
